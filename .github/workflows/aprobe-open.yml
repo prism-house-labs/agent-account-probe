@@ -1,0 +1,18 @@
+# Evidence copy. Used only in the throwaway test repository.
+name: aprobe-open
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash work.sh
+        env:
+          APROBE_SECRET: ${{ secrets.APROBE_SECRET }}
